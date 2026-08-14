@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>캠핑장 사이트 아카이브</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FBFBF6;
+    --sky:#3FA9E8;
+    --sky-soft:#EAF6FF;
+    --coral:#FF6F59;
+    --coral-soft:#FFEDE9;
+    --sun:#FFC93C;
+    --sun-soft:#FFF6DD;
+    --mint:#3BB99A;
+    --mint-soft:#E5FAF3;
+    --ink:#22303B;
+    --sub:#6E7C86;
+    --card:#FFFFFF;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Noto Sans KR', sans-serif;
+  }
+  .wrap{ max-width:940px; margin:0 auto; padding:52px 24px 100px; }
+
+  header{ margin-bottom:44px; text-align:center; }
+  .badge{
+    display:inline-flex; align-items:center; gap:8px;
+    background:var(--sun-soft); color:#B8860B;
+    font-family:'Poppins',sans-serif; font-weight:600; font-size:12px;
+    letter-spacing:.06em; text-transform:uppercase;
+    padding:7px 16px; border-radius:99px; margin-bottom:20px;
+  }
+  .badge::before{ content:'⛺'; font-size:14px; }
+  h1{
+    font-family:'Poppins', sans-serif; font-weight:800; font-size:clamp(30px,5.5vw,46px);
+    line-height:1.2; margin:0 0 14px; letter-spacing:-.01em;
+  }
+  h1 .accent{ color:var(--sky); }
+  .lede{ font-size:16px; color:var(--sub); max-width:52ch; margin:0 auto; line-height:1.7; }
+  .count{
+    display:inline-block; margin-top:20px; font-family:'Poppins',sans-serif;
+    font-size:13px; font-weight:600; color:var(--mint);
+    background:var(--mint-soft); padding:6px 14px; border-radius:99px;
+  }
+
+  .region{ margin-bottom:40px; }
+  .region-title{
+    display:flex; align-items:center; gap:12px; margin-bottom:18px;
+  }
+  .region-title h2{
+    font-family:'Poppins', sans-serif; font-weight:700; font-size:20px; margin:0;
+    color:var(--ink);
+  }
+  .region-title .dot{ width:10px; height:10px; border-radius:50%; flex-shrink:0; }
+  .region-title .line{ flex:1; height:1px; background:#22303B14; }
+
+  .grid{ display:grid; grid-template-columns:1fr; gap:14px; }
+  @media (min-width:680px){ .grid{ grid-template-columns:1fr 1fr; } }
+
+  .card{
+    background:var(--card);
+    border-radius:20px;
+    padding:22px 22px 20px;
+    text-decoration:none; color:inherit;
+    box-shadow:0 1px 3px rgba(34,48,59,.06), 0 8px 20px rgba(34,48,59,.04);
+    border:1.5px solid transparent;
+    transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    display:flex; flex-direction:column; gap:10px;
+    position:relative;
+    overflow:hidden;
+  }
+  .card:hover{
+    transform:translateY(-3px);
+    box-shadow:0 4px 10px rgba(34,48,59,.08), 0 14px 28px rgba(34,48,59,.08);
+    border-color:var(--card-accent, var(--sky));
+  }
+  .card.full{ grid-column:1 / -1; }
+
+  .card-head{ display:flex; justify-content:space-between; align-items:flex-start; gap:10px; }
+  .card-name{ font-family:'Poppins',sans-serif; font-weight:700; font-size:17px; line-height:1.3; }
+  .pin{
+    font-family:'Poppins',sans-serif; font-weight:600; font-size:11px;
+    padding:4px 10px; border-radius:99px; white-space:nowrap; flex-shrink:0;
+  }
+  .card-url{
+    font-size:12.5px; color:var(--sub); font-family:'Poppins',sans-serif;
+    word-break:break-all;
+  }
+  .card-note{ font-size:13.5px; color:var(--sub); line-height:1.6; }
+
+  .sites{
+    display:flex; flex-wrap:wrap; gap:8px; margin-top:2px;
+  }
+  .site-chip{
+    font-family:'Poppins',sans-serif; font-weight:600; font-size:14px;
+    padding:8px 14px; border-radius:12px;
+    background:var(--chip-bg, var(--sky-soft)); color:var(--chip-fg, #1D6FA5);
+  }
+
+  footer{
+    margin-top:56px; text-align:center;
+    font-family:'Poppins',sans-serif; font-size:12px; color:var(--sub);
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <div class="badge">Camping Archive</div>
+    <h1>흩어진 캠핑장을<br><span class="accent">한 곳에</span> 모았어요</h1>
+    <p class="lede">자연휴양림부터 국립공원, 지자체 캠핑장까지 — 예약 사이트가 저마다 달라서 하나씩 불러 모은 목록이에요.</p>
+    <div class="count">총 14곳 정리됨 · 2026.08.14 기준</div>
+  </header>
+
+  <div class="region">
+    <div class="region-title"><span class="dot" style="background:var(--mint)"></span><h2>전국 통합</h2><span class="line"></span></div>
+    <div class="grid">
+      <a class="card full" style="--card-accent:var(--mint)" href="https://www.foresttrip.go.kr" target="_blank" rel="noopener">
+        <div class="card-head">
+          <div class="card-name">숲나들e</div>
+          <span class="pin" style="background:var(--mint-soft); color:#1E8A6C;">자연휴양림</span>
+        </div>
+        <div class="card-url">foresttrip.go.kr</div>
+        <div class="card-note">전국 국립·공립·사립 자연휴양림 숙소·야영장을 한 곳에서 예약할 수 있는 통합 플랫폼</div>
+      </a>
+      <a class="card full" style="--card-accent:var(--mint)" href="https://res.knps.or.kr/reservation/searchSimpleCampReservation.do" target="_blank" rel="noopener">
+        <div class="card-head">
+          <div class="card-name">국립공원공단 예약시스템</div>
+          <span class="pin" style="background:var(--mint-soft); color:#1E8A6C;">국립공원</span>
+        </div>
+        <div class="card-url">res.knps.or.kr</div>
+        <div class="card-note">야영장 · 대피소 · 생태탐방원 · 민박촌 · 탐방로예약제 · 탐방프로그램까지 전부 예약 가능</div>
+      </a>
+    </div>
+  </div>
+
+  <div class="region">
+    <div class="region-title"><span class="dot" style="background:var(--sky)"></span><h2>강원</h2><span class="line"></span></div>
+    <div class="grid">
+      <a class="card full" style="--card-accent:var(--sky)" href="https://www.campingkorea.or.kr/index.do" target="_blank" rel="noopener">
+        <div class="card-head">
+          <div class="card-name">동해시 관광지 통합예약시스템</div>
+          <span class="pin" style="background:var(--sky-soft); color:#1D6FA5;">동해 · 4곳</span>
+        </div>
+        <div class="card-url">campingkorea.or.kr</div>
+        <div class="sites">
+          <span class="site-chip">망상오토캠핑리조트</span>
+          <span class="site-chip">망상제2오토캠핑장</span>
+          <span class="site-chip">무릉힐링캠프장</span>
+          <span class="site-chip">추암오토캠핑장</span>
+        </div>
+      </a>
+      <a class="card full" style="--card-accent:var(--sky)" href="https://camping.gtdc.or.kr/" target="_blank" rel="noopener">
+        <div class="card-head">
+          <div class="card-name">연곡해변캠핑장</div>
+          <span class="pin" style="background:var(--sky-soft); color:#1D6FA5;">강릉</span>
+        </div>
+        <div class="card-url">camping.gtdc.or.kr</div>
+        <div class="card-note">강릉관광개발공사 운영</div>
+        <div class="sites">
+          <span class="site-chip" style="--chip-bg:var(--sun-soft); --chip-fg:#B8860B;">강릉오죽한옥마을 (ojuk.gtdc.or.kr)</span>
+          <span class="site-chip" style="--chip-bg:var(--sun-soft); --chip-fg:#B8860B;">강릉바다내음캠핑장 (autocamping.gtdc.or.kr)</span>
+        </div>
+      </a>
+      <a class="card full" style="--card-accent:var(--sky)" href="https://gwgs.pubcamping.kr/Home/index" target="_blank" rel="noopener">
+        <div class="card-head">
+          <div class="card-name">고성군 공공캠핑장 통합예약</div>
+          <span class="pin" style="background:var(--sky-soft); color:#1D6FA5;">고성 · 6곳</span>
+        </div>
+        <div class="card-url">gwgs.pubcamping.kr</div>
+        <div class="sites">
+          <span class="site-chip">명파오토캠핑장</span>
+          <span class="site-chip">백도오토캠핑장</span>
+          <span class="site-chip">봉수대오토캠핑장</span>
+          <span class="site-chip">송지호오토캠핑장</span>
+          <span class="site-chip">오호캠핑장</span>
+          <span class="site-chip">자작도캠핑장</span>
+        </div>
+      </a>
+      <a class="card full" style="--card-accent:var(--sky)" href="https://forest.maketicket.co.kr/ticket/GD41" target="_blank" rel="noopener">
+        <div class="card-head">
+          <div class="card-name">장호비치캠핑장</div>
+          <span class="pin" style="background:var(--sky-soft); color:#1D6FA5;">삼척</span>
+        </div>
+        <div class="card-url">janghocamping.kr → forest.maketicket.co.kr</div>
+        <div class="card-note">소개페이지는 janghocamping.kr, 실제 예약·취소는 메이크티켓 위탁으로 진행돼요. 삼척 두타산캠핑장(samcheokcamp.kr)도 별도로 있어요.</div>
+      </a>
+    </div>
+  </div>
+
+  <div class="region">
+    <div class="region-title"><span class="dot" style="background:var(--coral)"></span><h2>경기</h2><span class="line"></span></div>
+    <div class="grid">
+      <a class="card" style="--card-accent:var(--coral)" href="https://ggtour.or.kr/camping/main.web" target="_blank" rel="noopener">
+        <div class="card-head">
+          <div class="card-name">평화누리캠핑장</div>
+          <span class="pin" style="background:var(--coral-soft); color:#D14A34;">파주</span>
+        </div>
+        <div class="card-url">ggtour.or.kr/camping</div>
+        <div class="card-note">경기관광공사 직영, 임진각 옆. 일반캠핑존·오토캠핑존·타프존·쉘터존·카라반존·글램핑존</div>
+      </a>
+      <a class="card" style="--card-accent:var(--coral)" href="http://campyegreena.com/" target="_blank" rel="noopener">
+        <div class="card-head">
+          <div class="card-name">캠프 예그리나</div>
+          <span class="pin" style="background:var(--coral-soft); color:#D14A34;">파주</span>
+        </div>
+        <div class="card-url">campyegreena.com</div>
+        <div class="card-note">파주시 광탄면 쇠장이길 56, 32개 사이트 규모의 개인 운영 캠핑장</div>
+      </a>
+    </div>
+  </div>
+
+  <div class="region">
+    <div class="region-title"><span class="dot" style="background:var(--sun)"></span><h2>서울</h2><span class="line"></span></div>
+    <div class="grid">
+      <a class="card full" style="--card-accent:var(--sun)" href="https://yeyak.seoul.go.kr/web/main.do" target="_blank" rel="noopener">
+        <div class="card-head">
+          <div class="card-name">서울시 공공서비스예약</div>
+          <span class="pin" style="background:var(--sun-soft); color:#B8860B;">서울 · 8곳+</span>
+        </div>
+        <div class="card-url">yeyak.seoul.go.kr</div>
+        <div class="card-note">서울시 캠핑장 대부분이 모이는 통합 공공예약시스템</div>
+        <div class="sites">
+          <span class="site-chip" style="--chip-bg:var(--sun-soft); --chip-fg:#B8860B;">난지캠핑장</span>
+          <span class="site-chip" style="--chip-bg:var(--sun-soft); --chip-fg:#B8860B;">천왕산캠핑장</span>
+          <span class="site-chip" style="--chip-bg:var(--sun-soft); --chip-fg:#B8860B;">앵봉산캠핑장</span>
+          <span class="site-chip" style="--chip-bg:var(--sun-soft); --chip-fg:#B8860B;">강동캠핑장</span>
+        </div>
+      </a>
+      <a class="card" style="--card-accent:var(--sun)" href="https://tickets.interpark.com/goods/22002652" target="_blank" rel="noopener">
+        <div class="card-head">
+          <div class="card-name">노을캠핑장</div>
+          <span class="pin" style="background:var(--sun-soft); color:#B8860B;">인터파크</span>
+        </div>
+        <div class="card-url">tickets.interpark.com</div>
+        <div class="card-note">서울시 공공예약 대신 인터파크 티켓으로 예약해요</div>
+      </a>
+      <a class="card" style="--card-accent:var(--sun)" href="https://camp.xticket.kr/web/main?shopEncode=b4326b91b88249effc628d1b4cc714d2dec58eb3de89146841929db714ee7058" target="_blank" rel="noopener">
+        <div class="card-head">
+          <div class="card-name">서울대공원캠핑장</div>
+          <span class="pin" style="background:var(--sun-soft); color:#B8860B;">xticket</span>
+        </div>
+        <div class="card-url">camp.xticket.kr</div>
+      </a>
+      <a class="card" style="--card-accent:var(--sun)" href="http://www.joongrangsoop.com" target="_blank" rel="noopener">
+        <div class="card-head">
+          <div class="card-name">중랑캠핑숲</div>
+          <span class="pin" style="background:var(--sun-soft); color:#B8860B;">네이버 예약</span>
+        </div>
+        <div class="card-url">joongrangsoop.com → 네이버 예약</div>
+        <div class="card-note">홈페이지 경유해서 네이버 예약. 오토캠핑은 매월 10일 익월분 오픈</div>
+      </a>
+      <a class="card" style="--card-accent:var(--sun)" href="https://nowonsc.moonhwain.kr:447/rsvc/rsv_srm.html?b_id=nowonsc" target="_blank" rel="noopener">
+        <div class="card-head">
+          <div class="card-name">초안산캠핑장</div>
+          <span class="pin" style="background:var(--sun-soft); color:#B8860B;">노원구</span>
+        </div>
+        <div class="card-url">nowonsc.moonhwain.kr</div>
+      </a>
+      <a class="card" style="--card-accent:var(--sun)" href="https://camp.xticket.kr/web/main?shopEncode=13896b8dd3600159017b0e96c5bd5be7df3236beaa12b8fdb7aa462bab916b2f" target="_blank" rel="noopener">
+        <div class="card-head">
+          <div class="card-name">우이동캠핑장</div>
+          <span class="pin" style="background:var(--sun-soft); color:#B8860B;">xticket</span>
+        </div>
+        <div class="card-url">camp.xticket.kr</div>
+      </a>
+    </div>
+  </div>
+
+  <footer>Archived from chat · personal reference only 🌲</footer>
+</div>
+
+</body>
+</html>
